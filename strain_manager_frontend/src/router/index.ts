@@ -8,7 +8,7 @@ export const appRoutes: AppRouteRecordRaw[] = [
   {
     path: '/',
     component: MainLayout,
-    redirect: '/dashboard',
+    redirect: '/projects',
     meta: {
       requiresAuth: true,
     },
@@ -20,6 +20,16 @@ export const appRoutes: AppRouteRecordRaw[] = [
         meta: {
           title: '看板',
           icon: 'Grid',
+          permission: 'project:view',
+        },
+      },
+      {
+        path: 'projects',
+        name: 'projects',
+        component: () => import('@/views/projects/ProjectListView.vue'),
+        meta: {
+          title: '项目',
+          icon: 'Document',
           permission: 'project:view',
         },
       },

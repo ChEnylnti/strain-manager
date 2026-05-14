@@ -12,7 +12,7 @@ const loading = ref(false)
 
 const form = reactive({
   username: 'admin',
-  password: '',
+  password: '123456',
 })
 
 async function submit() {

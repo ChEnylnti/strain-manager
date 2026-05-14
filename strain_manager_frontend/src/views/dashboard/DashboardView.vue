@@ -1,14 +1,26 @@
 <script setup lang="ts">
 import { Plus } from '@element-plus/icons-vue'
+import { useRouter } from 'vue-router'
 
 import PageHeader from '@/components/common/PageHeader.vue'
 import { stageConfigs } from '@/utils/stage'
+
+const router = useRouter()
+
+function createProject() {
+  router.push({
+    path: '/projects',
+    query: {
+      create: '1',
+    },
+  })
+}
 </script>
 
 <template>
   <PageHeader title="看板" description="按七个实验阶段跟踪所有进行中的菌株构建项目。">
     <template #actions>
-      <el-button :icon="Plus" type="primary">新建项目</el-button>
+      <el-button :icon="Plus" type="primary" @click="createProject">新建项目</el-button>
     </template>
   </PageHeader>
 

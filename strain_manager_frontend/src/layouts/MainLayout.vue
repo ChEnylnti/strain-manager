@@ -6,6 +6,7 @@ import {
   CircleCheck,
   Clock,
   DataAnalysis,
+  Document,
   Fold,
   Goods,
   Grid,
@@ -30,6 +31,7 @@ const iconMap = {
   CircleCheck,
   Clock,
   DataAnalysis,
+  Document,
   Fold,
   Goods,
   Grid,
@@ -57,8 +59,8 @@ function goSearch() {
   window.dispatchEvent(new CustomEvent('strain-manager:search'))
 }
 
-function logout() {
-  authStore.logout()
+async function logout() {
+  await authStore.logout()
   router.push('/login')
 }
 </script>

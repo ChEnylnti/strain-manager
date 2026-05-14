@@ -11,3 +11,9 @@ export function loginApi(payload: LoginRequest) {
 export function getCurrentUserApi() {
   return request<CurrentUser>('/auth/me')
 }
+
+export function logoutApi() {
+  return request<void>('/auth/logout', {
+    method: 'POST',
+  })
+}
